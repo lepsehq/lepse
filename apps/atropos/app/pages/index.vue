@@ -230,25 +230,25 @@ const scrollToNews = () => {
         <ReuseFeatureCard
           title="Tasks"
           description="Manage your focus and productivity."
-          src="/images/app-tasks.png"
+          src="/images/app-tasks.webp"
           class="order-1 row-span-5 sm:order-1"
         />
         <ReuseFeatureCard
           title="Goals"
           description="Manage what matters."
-          src="/images/app-goals.png"
+          src="/images/app-goals.webp"
           class="order-4 row-span-7 sm:order-2"
         />
         <ReuseFeatureCard
           title="Focus timer"
           description="A Pomodoro or stopwatch timer to keep track of your focused time on a task."
-          src="/images/app-focus.png"
+          src="/images/app-focus.webp"
           class="order-2 row-span-8 sm:order-3"
         />
         <ReuseFeatureCard
           title="Lounges"
           description="Focus together with your friends."
-          src="/images/app-lounge.png"
+          src="/images/app-lounge.webp"
           class="order-3 row-span-6 sm:order-4"
         />
 
