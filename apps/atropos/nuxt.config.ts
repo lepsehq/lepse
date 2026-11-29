@@ -19,6 +19,10 @@ export default defineNuxtConfig({
 
   extends: ['@lepse/ui'],
 
+  features: {
+    inlineStyles: true,
+  },
+
   nitro: {
     preset: 'cloudflare_module',
 
