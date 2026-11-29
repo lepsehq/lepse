@@ -64,8 +64,8 @@ const navItems = [
 
       <!-- Action -->
       <div class="flex justify-end">
-        <Button>
-          <a href="/web">Open Lepse</a>
+        <Button as-child>
+          <NuxtLink to="/web">Open Lepse</NuxtLink>
         </Button>
       </div>
     </nav>
