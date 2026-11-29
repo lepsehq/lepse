@@ -152,7 +152,8 @@ const openPopout = () => {
 <template>
   <!-- Header | logo -->
   <div class="flex h-16 items-start justify-between gap-8">
-    <Logo />
+    <!-- <Logo /> -->
+    <Overview />
     <div
       class="relative flex items-start gap-4"
       :class="[

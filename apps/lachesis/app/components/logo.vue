@@ -4,7 +4,7 @@ import { ArrowUpRight, Download, Info } from '@lucide/vue'
 
 <template>
   <ContextMenu>
-    <ContextMenuTrigger class="-m-2 p-2">
+    <ContextMenuTrigger v-bind="$attrs">
       <div
         class="max-2xs:hidden bg-foreground-fixed fixed-color-clock:bg-foreground aspect-6/2 h-8 mask-[url('/logo.svg')] mask-contain mask-no-repeat brightness-75"
       ></div>
