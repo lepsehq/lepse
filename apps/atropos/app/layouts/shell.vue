@@ -64,7 +64,7 @@ const navItems = [
 
       <!-- Action -->
       <div class="flex justify-end">
-        <Button size="sm">
+        <Button>
           <a href="/web">Open Lepse</a>
         </Button>
       </div>
