@@ -11,7 +11,7 @@ const navItems = [
     <!-- Navbar -->
     <nav class="mx-auto grid h-12 w-full max-w-6xl grid-cols-3 items-center px-4">
       <a href="/" class="flex items-center gap-2 select-none">
-        <img src="/logo.svg" alt="logo" class="h-6" />
+        <img src="/logo.svg" alt="logo" width="80" height="24" class="h-6" />
       </a>
 
       <!-- Notch for navitems for mobile + centered navigation -->
@@ -64,7 +64,7 @@ const navItems = [
 
       <!-- Action -->
       <div class="flex justify-end">
-        <Button size="sm">
+        <Button>
           <a href="/web">Open Lepse</a>
         </Button>
       </div>

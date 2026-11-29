@@ -19,6 +19,10 @@ export default defineNuxtConfig({
 
   extends: ['@lepse/ui'],
 
+  features: {
+    inlineStyles: true,
+  },
+
   nitro: {
     preset: 'cloudflare_module',
 
@@ -28,7 +32,11 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ['@nuxtjs/color-mode', '@nuxtjs/device', '@nuxtjs/seo'],
+  modules: ['@nuxtjs/color-mode', '@nuxtjs/device', '@nuxtjs/seo', '@nuxt/fonts'],
+
+  routeRules: {
+    '/': { swr: 60 * 60 },
+  },
 
   runtimeConfig: {
     public: {
