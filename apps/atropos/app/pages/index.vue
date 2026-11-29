@@ -375,7 +375,8 @@ const scrollToNews = () => {
       <div class="mx-auto flex w-full max-w-5xl flex-col">
         <div class="flex gap-x-8 gap-y-6 max-sm:flex-col max-sm:items-center sm:justify-between">
           <div class="size-20">
-            <PaperGemSmoke
+            <LazyPaperGemSmoke
+              hydrate-on-visible
               image="/favicon.svg"
               :colors="['#0F2D1D', '#D3EFDF']"
               color-inner="#36995F"
