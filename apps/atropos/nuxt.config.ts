@@ -34,6 +34,10 @@ export default defineNuxtConfig({
 
   modules: ['@nuxtjs/color-mode', '@nuxtjs/device', '@nuxtjs/seo'],
 
+  routeRules: {
+    '/': { swr: 60 * 60 },
+  },
+
   runtimeConfig: {
     public: {
       webUrl: process.env.NUXT_PUBLIC_WEB_URL || 'https://os.lepse.app',
