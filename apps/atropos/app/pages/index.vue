@@ -5,6 +5,7 @@ import LogosArchLinux from '@/components/logos/arch-linux.vue'
 import LogosFedora from '@/components/logos/fedora.vue'
 import LogosFlathub from '@/components/logos/flathub.vue'
 import LogosGithub from '@/components/logos/github.vue'
+import LogosLepse from '@/components/logos/lepse.vue'
 import LogosLinux from '@/components/logos/linux.vue'
 import LogosMicosoftStore from '@/components/logos/microsoft-store.vue'
 import LogosReddit from '@/components/logos/reddit.vue'
@@ -17,7 +18,13 @@ definePageMeta({ layout: 'shell' })
 /* ------------------------------------ DOWNLOADS ------------------------------------  */
 
 const { data: release } = useFetch('/api/release')
-const { isWindows, isLinux, isMacOS } = useDevice()
+
+const platform = ref<'none' | 'windows' | 'linux' | 'macos'>('none')
+onMounted(() => {
+  const { isWindows, isLinux, isMacOS } = useDevice()
+
+  platform.value = isWindows ? 'windows' : isLinux ? 'linux' : isMacOS ? 'macos' : 'none'
+})
 
 const downloadsRef = useTemplateRef('downloads')
 const scrollToDownloads = () => {
@@ -165,19 +172,28 @@ const scrollToNews = () => {
       <!-- Dowload buttons -->
       <div class="flex flex-wrap justify-center gap-2">
         <ButtonGroup aria-label="Download options">
-          <Button size="xl" @click="isLinux && scrollToDownloads()" :as-child="!isLinux">
+          <Button
+            size="xl"
+            @click="platform !== 'linux' && scrollToDownloads()"
+            :as-child="platform !== 'linux'"
+          >
             <component
-              :is="isLinux ? 'div' : 'a'"
+              :is="platform !== 'linux' ? 'div' : 'a'"
               :href="
-                platformDownloads.find(
-                  (p) => p.name === (isWindows ? 'Windows' : isMacOS ? 'macOS' : '')
-                )?.actions[0]?.link
+                platformDownloads.find((p) => p.name.toLowerCase().includes(platform))?.actions[0]
+                  ?.link
               "
-              :class="{ contents: isLinux }"
+              :class="{ contents: platform === 'linux' }"
             >
               <component
                 :is="
-                  isWindows ? LogosWindows : isLinux ? LogosLinux : isMacOS ? LogosApple : undefined
+                  platform === 'windows'
+                    ? LogosWindows
+                    : platform === 'linux'
+                      ? LogosLinux
+                      : platform === 'macos'
+                        ? LogosApple
+                        : LogosLepse
                 "
               />
               Download Lepse
