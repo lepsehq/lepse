@@ -164,9 +164,10 @@ const scrollToNews = () => {
         What is Lepse?
       </Button>
       <p
-        class="xs:text-[40px] max-w-[15ch] text-center text-4xl leading-tight font-medium sm:text-5xl md:text-6xl lg:text-7xl"
+        class="xs:text-[40px] text-center text-4xl leading-tight font-medium sm:text-5xl md:text-6xl lg:text-7xl"
       >
-        Aesthetic productivity made easy
+        Aesthetic<br class="2xs:hidden" />
+        productivity<br />made easy
       </p>
 
       <!-- Dowload buttons -->

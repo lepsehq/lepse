@@ -3,6 +3,7 @@
 @theme {
   --font-sans: 'Outfit', sans-serif;
 
+  --breakpoint-2xs: 448px;
   --breakpoint-xs: 512px;
 }
 
