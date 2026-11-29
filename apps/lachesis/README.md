@@ -16,7 +16,7 @@ pnpm install
 
 ## Development Server
 
-Start the development server on `http://0.0.0.0:3000`:
+Start the development server on `http://0.0.0.0:3777`:
 
 ```bash
 pnpm dev
