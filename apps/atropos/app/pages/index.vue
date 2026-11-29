@@ -103,6 +103,7 @@ const [DefineFeatureCard, ReuseFeatureCard] = createReusableTemplate<{
   title: string
   description: string
   src: string
+  alt: string
 }>()
 
 /* ------------------------------------ NEWS ------------------------------------  */
@@ -210,10 +211,11 @@ const scrollToNews = () => {
         Powerful and beautiful for all your needs
       </p>
 
-      <DefineFeatureCard v-slot="{ title, description, src }">
+      <DefineFeatureCard v-slot="{ title, description, src, alt }">
         <Card class="bg-card/60 justify-between gap-0">
           <img
             :src
+            :alt
             draggable="false"
             class="mask-r-from-20% mask-b-from-40% select-none not-dark:grayscale not-dark:invert"
           />
@@ -231,24 +233,28 @@ const scrollToNews = () => {
           title="Tasks"
           description="Manage your focus and productivity."
           src="/images/app-tasks.webp"
+          alt="Tasks view of Lepse shown with examples"
           class="order-1 row-span-5 sm:order-1"
         />
         <ReuseFeatureCard
           title="Goals"
           description="Manage what matters."
           src="/images/app-goals.webp"
+          alt="Goals view of Lepse shown with examples"
           class="order-4 row-span-7 sm:order-2"
         />
         <ReuseFeatureCard
           title="Focus timer"
           description="A Pomodoro or stopwatch timer to keep track of your focused time on a task."
           src="/images/app-focus.webp"
+          alt="Focus view and control of Lepse"
           class="order-2 row-span-8 sm:order-3"
         />
         <ReuseFeatureCard
           title="Lounges"
           description="Focus together with your friends."
           src="/images/app-lounge.webp"
+          alt="Connected users inside a Lounge of Lepse"
           class="order-3 row-span-6 sm:order-4"
         />
 
