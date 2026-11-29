@@ -104,6 +104,8 @@ const [DefineFeatureCard, ReuseFeatureCard] = createReusableTemplate<{
   description: string
   src: string
   alt: string
+  width: number
+  height: number
 }>()
 
 /* ------------------------------------ NEWS ------------------------------------  */
@@ -120,26 +122,42 @@ const scrollToNews = () => {
     class="pointer-events-none absolute -z-10 flex w-full flex-col saturate-150 select-none dark:brightness-75 [&_img]:h-224 [&_img]:object-cover"
   >
     <div class="contents *:mask-b-from-0%">
-      <img fetchpriority="high" src="/images/hero-dark.webp" alt="" class="not-dark:hidden" />
-      <img fetchpriority="high" src="/images/hero-light.webp" alt="" class="dark:hidden" />
+      <img
+        fetchpriority="high"
+        src="/images/hero-dark.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        class="not-dark:hidden"
+      />
+      <img
+        fetchpriority="high"
+        src="/images/hero-light.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        class="dark:hidden"
+      />
     </div>
     <div
       class="contents *:rotate-180 *:mask-t-from-35% *:mask-t-to-60% *:mask-b-from-0% sm:*:mask-t-to-45% lg:*:mask-t-to-50%"
     >
-      <img src="/images/hero-dark.webp" alt="" class="not-dark:hidden" />
-      <img src="/images/hero-light.webp" alt="" class="dark:hidden" />
+      <img src="/images/hero-dark.webp" alt="" width="1920" height="1080" class="not-dark:hidden" />
+      <img src="/images/hero-light.webp" alt="" width="1920" height="1080" class="dark:hidden" />
     </div>
   </div>
 
   <div class="flex flex-col gap-24">
     <!-- Hero -->
-    <div class="flex flex-col items-center-safe gap-8 p-6 pt-44 sm:pt-40 md:pt-36 lg:pt-32">
+    <div
+      class="xs:pt-42 flex flex-col items-center-safe gap-8 p-4 pt-44 sm:p-6 sm:pt-40 md:pt-36 lg:pt-32"
+    >
       <Button variant="outline" size="xs" class="-mb-4" @click="scrollToNews">
         <span class="bg-primary mr-1 size-2 rounded-full" />
         What is Lepse?
       </Button>
       <p
-        class="max-w-[15ch] text-center text-4xl leading-tight font-medium sm:text-5xl md:text-6xl lg:text-7xl"
+        class="xs:text-[40px] max-w-[15ch] text-center text-4xl leading-tight font-medium sm:text-5xl md:text-6xl lg:text-7xl"
       >
         Aesthetic productivity made easy
       </p>
@@ -180,18 +198,24 @@ const scrollToNews = () => {
         src="/images/app-mobile.webp"
         alt="mobile app screenshot"
         draggable="false"
-        class="bg-accent aspect-6/13 max-h-192 max-w-full rounded-xl border object-contain select-none sm:hidden"
+        width="390"
+        height="844"
+        class="bg-accent xs:hidden aspect-6/13 w-full max-w-xs rounded-xl border object-contain select-none"
       />
       <img
         src="/images/app-tablet.webp"
         alt="tablet app screenshot"
         draggable="false"
-        class="bg-accent aspect-3/4 max-h-156 max-w-full rounded-xl border object-contain select-none max-sm:hidden lg:hidden"
+        width="768"
+        height="1024"
+        class="bg-accent max-xs:hidden aspect-3/4 w-full max-w-md rounded-xl border object-contain select-none sm:max-w-xl lg:hidden"
       />
       <img
         src="/images/app-desktop.webp"
         alt="desktop app screenshot"
         draggable="false"
+        width="1280"
+        height="800"
         class="bg-accent aspect-16/10 w-full max-w-5xl rounded-xl border select-none max-lg:hidden"
       />
 
@@ -211,11 +235,13 @@ const scrollToNews = () => {
         Powerful and beautiful for all your needs
       </p>
 
-      <DefineFeatureCard v-slot="{ title, description, src, alt }">
+      <DefineFeatureCard v-slot="{ title, description, src, alt, width, height }">
         <Card class="bg-card/60 justify-between gap-0">
           <img
             :src
             :alt
+            :width
+            :height
             draggable="false"
             class="mask-r-from-20% mask-b-from-40% select-none not-dark:grayscale not-dark:invert"
           />
@@ -234,6 +260,8 @@ const scrollToNews = () => {
           description="Manage your focus and productivity."
           src="/images/app-tasks.webp"
           alt="Tasks view of Lepse shown with examples"
+          :width="382"
+          :height="192"
           class="order-1 row-span-5 sm:order-1"
         />
         <ReuseFeatureCard
@@ -241,6 +269,8 @@ const scrollToNews = () => {
           description="Manage what matters."
           src="/images/app-goals.webp"
           alt="Goals view of Lepse shown with examples"
+          :width="382"
+          :height="299"
           class="order-4 row-span-7 sm:order-2"
         />
         <ReuseFeatureCard
@@ -248,6 +278,8 @@ const scrollToNews = () => {
           description="A Pomodoro or stopwatch timer to keep track of your focused time on a task."
           src="/images/app-focus.webp"
           alt="Focus view and control of Lepse"
+          :width="375"
+          :height="344"
           class="order-2 row-span-8 sm:order-3"
         />
         <ReuseFeatureCard
@@ -255,6 +287,8 @@ const scrollToNews = () => {
           description="Focus together with your friends."
           src="/images/app-lounge.webp"
           alt="Connected users inside a Lounge of Lepse"
+          :width="382"
+          :height="216"
           class="order-3 row-span-6 sm:order-4"
         />
 
