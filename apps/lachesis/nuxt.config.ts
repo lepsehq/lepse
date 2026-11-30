@@ -2,6 +2,9 @@
 export default defineNuxtConfig({
   app: {
     head: {
+      htmlAttrs: {
+        class: 'dark',
+      },
       title: 'Lepse | Your personal productivity made fun',
 
       // Favicon
