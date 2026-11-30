@@ -62,22 +62,21 @@ const open = ref(false)
               <ChevronRight />
             </Button>
           </div>
-          <div class="grid grid-cols-7 gap-2">
-            <div v-for="i in 7">
-              <div
-                class="bg-card/40 ring-foreground/10 flex aspect-square flex-col justify-between rounded-lg p-2 ring"
-              >
-                <div class="flex justify-between">
-                  <p class="text-lg font-mono leading-none font-medium">{{ i + 14 }}</p>
-                  <component
-                    :is="[HeartCrack, Flame][Math.round(Math.random())]"
-                    class="text-muted-foreground size-3"
-                  />
-                </div>
-                <p class="text-muted-foreground text-xs leading-none">
-                  {{ Math.ceil(i * Math.random()) }}
-                </p>
+          <div class="bg-card/40 ring-foreground/10 grid grid-cols-7 rounded-lg ring">
+            <div
+              v-for="i in 7"
+              class="flex aspect-square flex-col justify-between p-2 not-last:border-r"
+            >
+              <div class="flex justify-between">
+                <p class="font-mono text-lg leading-none font-medium">{{ i + 14 }}</p>
+                <component
+                  :is="[HeartCrack, Flame][Math.round(Math.random())]"
+                  class="text-muted-foreground size-3"
+                />
               </div>
+              <p class="text-muted-foreground text-xs leading-none">
+                {{ Math.ceil(i * Math.random()) }}
+              </p>
             </div>
           </div>
 
