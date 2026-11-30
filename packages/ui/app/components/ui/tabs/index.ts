@@ -11,7 +11,7 @@ export const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-muted',
+        default: 'bg-muted/80 backdrop-blur-lg',
         line: 'gap-1 bg-transparent',
       },
     },
