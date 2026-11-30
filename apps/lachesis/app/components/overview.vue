@@ -2,6 +2,12 @@
 import { ChevronRight, Flame, HeartCrack, X } from '@lucide/vue'
 
 const open = ref(false)
+
+const router = useRouter()
+
+router.afterEach(() => {
+  open.value = false
+})
 </script>
 
 <template>
@@ -57,9 +63,11 @@ const open = ref(false)
           <div class="-mb-1 flex items-center justify-between">
             <p>Calendar</p>
             <!-- TODO: anchor -->
-            <Button variant="link" size="xs">
-              View all
-              <ChevronRight />
+            <Button variant="link" size="xs" as-child>
+              <NuxtLink to="/calendar">
+                View all
+                <ChevronRight />
+              </NuxtLink>
             </Button>
           </div>
           <div class="bg-card/40 ring-foreground/10 grid grid-cols-7 rounded-lg ring">
