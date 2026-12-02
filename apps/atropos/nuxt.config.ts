@@ -35,7 +35,7 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/color-mode', '@nuxtjs/device', '@nuxtjs/seo', '@nuxt/fonts'],
 
   routeRules: {
-    '/': { swr: 60 * 60 },
+    '/': { cache: { staleMaxAge: -1, maxAge: 60 * 60 } },
   },
 
   runtimeConfig: {
