@@ -159,9 +159,12 @@ const scrollToNews = () => {
     <div
       class="xs:pt-42 flex flex-col items-center-safe gap-8 p-4 pt-44 sm:p-6 sm:pt-40 md:pt-36 lg:pt-32"
     >
-      <Button variant="outline" size="xs" class="-mb-4" @click="scrollToNews">
-        <span class="bg-primary mr-1 size-2 rounded-full" />
-        What is Lepse?
+      <!-- TODO: put scrollToNews | when news has a pinned what is lepse section -->
+      <Button variant="outline" size="xs" class="-mb-4" as-child>
+        <a href="https://github.com/lepsehq/lepse">
+          <span class="bg-primary mr-1 size-2 rounded-full" />
+          What is Lepse?
+        </a>
       </Button>
       <p
         class="xs:text-[40px] text-center text-4xl leading-tight font-medium sm:text-5xl md:text-6xl lg:text-7xl"
