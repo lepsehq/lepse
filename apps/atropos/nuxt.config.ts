@@ -1,5 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  $production: {
+    routeRules: {
+      '/': { cache: { staleMaxAge: -1, maxAge: 60 * 60 } },
+    },
+  },
+
   app: {
     head: {
       htmlAttrs: {
@@ -33,10 +39,6 @@ export default defineNuxtConfig({
   },
 
   modules: ['@nuxtjs/color-mode', '@nuxtjs/device', '@nuxtjs/seo', '@nuxt/fonts'],
-
-  routeRules: {
-    '/': { cache: { staleMaxAge: -1, maxAge: 60 * 60 } },
-  },
 
   runtimeConfig: {
     public: {
