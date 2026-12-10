@@ -423,7 +423,7 @@ const scrollToNews = () => {
       <img
         src="/logo-text.svg"
         alt="logo"
-        class="absolute inset-x-0 bottom-0 w-full translate-y-1/2 mask-t-from-0% opacity-20 grayscale sm:translate-y-3/5"
+        class="absolute inset-x-0 bottom-0 -z-10 w-full translate-y-1/2 mask-t-from-0% opacity-20 grayscale sm:translate-y-3/5"
       />
 
       <div class="mx-auto flex w-full max-w-5xl flex-col">
