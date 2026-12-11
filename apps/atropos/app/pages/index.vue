@@ -115,11 +115,43 @@ const [DefineFeatureCard, ReuseFeatureCard] = createReusableTemplate<{
   height: number
 }>()
 
-/* ------------------------------------ NEWS ------------------------------------  */
+/* ------------------------------------ FAQs ------------------------------------  */
 
-const newsRef = useTemplateRef('news')
-const scrollToNews = () => {
-  newsRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+const FAQs = {
+  what: {
+    q: 'What is Lepse?',
+    a: 'Lepse is a minimal and aesthetic productivity tool designed to make being productive simpler, more enjoyable, and easier.',
+  },
+  do: {
+    q: 'What can I do with Lepse?',
+    a: 'You can organize your tasks and goals, track your focus, and even focus together with friends. More tools to shape Lepse into your personal focus companion will come as it grows.',
+  },
+  why: {
+    q: 'What does Lepse actually do for me?',
+    a: 'Directly, nothing. But Lepse gives you tools to organize your doings and be more intentional with your time. You can look beyond just the present, see how your week went, what you did, and what you spent your time on. But of course, it gives you an aesthetic, homey space to do it all in :D',
+  },
+  where: {
+    q: 'Where can I use Lepse?',
+    a: 'You can use Lepse right here in your browser! We also have desktop apps for Windows, Linux, and macOS that offer a better experience.',
+  },
+  mobile: {
+    q: 'Is there a mobile app?',
+    a: 'Not yet, just not yet :<',
+  },
+  safe: {
+    q: 'Is Lepse safe?',
+    a: 'Yes, Lepse is open-source and its development is public on GitHub.',
+  },
+  complete: {
+    q: 'Is Lepse complete?',
+    a: 'Not at all! Lepse is currently early in development. I look forward to making it be as perfect as I envision it to be. Any and all feedback will be so very much appreciated!',
+  },
+}
+
+const faqRef = useTemplateRef('faq')
+const scrollToFaq = () => {
+  faqRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  // TODO: open the first item
 }
 </script>
 
@@ -398,8 +430,23 @@ const scrollToNews = () => {
       </p>
     </div>
 
+    <!-- FAQ -->
+    <div ref="faq" class="flex flex-col items-center-safe gap-8 px-6">
+      <p class="text-center text-3xl leading-tight font-medium md:text-4xl lg:text-5xl">FAQ</p>
+      <p class="text-muted-foreground -mt-6 text-center text-sm font-light sm:text-base">
+        maybe not as frequent
+      </p>
+
+      <Accordion type="single" collapsible class="max-w-lg">
+        <AccordionItem v-for="[value, { q, a }] in Object.entries(FAQs)" :value>
+          <AccordionTrigger>{{ q }}</AccordionTrigger>
+          <AccordionContent>{{ a }}</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </div>
+
     <!-- News -->
-    <div ref="news" class="flex flex-col items-center-safe gap-12 px-6">
+    <div class="flex flex-col items-center-safe gap-12 px-6">
       <p class="text-center text-3xl font-medium md:text-4xl lg:text-5xl">Latest from Lepse</p>
 
       <Card class="bg-card/60 w-full max-w-xs">
